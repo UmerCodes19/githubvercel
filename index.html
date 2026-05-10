@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NovaCore | Modern Digital Solutions</title>
+  <!-- Google Fonts + simple CSS reset & smooth behavior -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefefe;
+      color: #1a1e2b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #3b3f5c;
+      color: white;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      letter-spacing: -0.2px;
+    }
+
+    .btn-primary {
+      background: #4f46e5;
+      box-shadow: 0 4px 8px rgba(79, 70, 229, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+    }
+
+    .btn-outline:hover {
+      border-color: #4f46e5;
+      background: #f5f3ff;
+      transform: translateY(-2px);
+    }
+
+    /* header / nav */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #334155;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #4f46e5;
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 80px 0 100px 0;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .hero-content {
+      flex: 1.2;
+      min-width: 280px;
+    }
+
+    .hero-badge {
+      background: #eef2ff;
+      color: #4f46e5;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 40px;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .hero-accent {
+      color: #4f46e5;
+      border-bottom: 3px solid #c7d2fe;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      color: #475569;
+      max-width: 550px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      flex: 1;
+      background: linear-gradient(145deg, #e0e7ff, #f8fafc);
+      border-radius: 48px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.1);
+    }
+
+    .hero-image svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Stats section */
+    .stats {
+      background: #f8fafc;
+      padding: 60px 0;
+      border-radius: 64px;
+      margin: 32px 0;
+    }
+
+    .stats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      text-align: center;
+      gap: 32px;
+    }
+
+    .stat-item h3 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .stat-item p {
+      color: #475569;
+      font-weight: 500;
+    }
+
+    /* Features Section */
+    .section-title {
+      text-align: center;
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin: 60px 0 40px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      margin-bottom: 80px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: 32px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      border: 1px solid #f1f5f9;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 30px -12px rgba(79, 70, 229, 0.15);
+      border-color: #e0e7ff;
+    }
+
+    .feature-icon {
+      background: #eef2ff;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+      margin-bottom: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: #475569;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: linear-gradient(120deg, #f9f5ff, #f1f5f9);
+      border-radius: 64px;
+      padding: 64px 0;
+      margin: 40px 0;
+    }
+
+    .testimonial-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+    }
+
+    .testimonial-card {
+      background: white;
+      padding: 32px;
+      border-radius: 32px;
+      flex: 1;
+      min-width: 260px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      border: 1px solid #ede9fe;
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: #1e293b;
+    }
+
+    .testimonial-author {
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testimonial-author span:first-child {
+      color: #0f172a;
+    }
+
+    .testimonial-author span:last-child {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #6c6f8a;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: #0f172a;
+      color: white;
+      border-radius: 64px;
+      padding: 70px 48px;
+      text-align: center;
+      margin: 70px 0 60px;
+    }
+
+    .cta-section h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      max-width: 520px;
+      margin: 0 auto 28px auto;
+      color: #cbd5e1;
+    }
+
+    .cta-btn {
+      background: #4f46e5;
+      padding: 14px 42px;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #eef2ff;
+      padding: 48px 0 32px;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col p {
+      color: #475569;
+      max-width: 260px;
+      margin-top: 12px;
+    }
+
+    .footer-col h4 {
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #1e293b;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #5b6b8c;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #4f46e5;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid #eef2ff;
+      color: #6c6f8a;
+      font-size: 0.85rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 800px) {
+      .container {
+        padding: 0 24px;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .navbar {
+        flex-direction: column;
+      }
+      .hero-grid {
+        flex-direction: column-reverse;
+      }
+      .stats-grid {
+        justify-content: center;
+      }
+      .cta-section {
+        padding: 48px 24px;
+      }
+      .section-title {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">✨ NovaCore</div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#features">Features</a>
+        <a href="#testimonials">Stories</a>
+        <a href="#contact">Contact</a>
+        <a href="#" class="btn btn-outline" style="padding: 8px 20px;">Sign in</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">🚀 Next-gen platform</div>
+        <h1>
+          Build smarter,<br> 
+          <span class="hero-accent">scale faster</span> with AI
+        </h1>
+        <p class="hero-desc">
+          NovaCore delivers intelligent automation, real-time analytics, and seamless integration — empowering teams to launch ideas in days, not months.
+        </p>
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary">Get started →</a>
+          <a href="#" class="btn btn-outline">Live demo</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- abstract vector illustration (inline svg) -->
+        <svg width="320" height="300" viewBox="0 0 400 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="60" y="100" width="280" height="160" rx="28" fill="#C7D2FE" fill-opacity="0.5" />
+          <rect x="80" y="120" width="240" height="120" rx="20" fill="white" stroke="#818CF8" stroke-width="2" />
+          <circle cx="140" cy="170" r="16" fill="#4F46E5" fill-opacity="0.3" stroke="#4F46E5" stroke-width="2" />
+          <circle cx="200" cy="170" r="16" fill="#4F46E5" fill-opacity="0.7" stroke="#4F46E5" stroke-width="2" />
+          <circle cx="260" cy="170" r="16" fill="#4F46E5" fill-opacity="0.3" stroke="#4F46E5" stroke-width="2" />
+          <path d="M180 220 L220 220 L240 250 L160 250 L180 220Z" fill="#A78BFA" fill-opacity="0.5" />
+          <line x1="110" y1="220" x2="290" y2="220" stroke="#A5B4FC" stroke-width="3" stroke-dasharray="6 6" />
+          <text x="150" y="290" fill="#334155" font-size="14" font-weight="500">⚡ real-time insights</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats / Trust indicators -->
+  <div class="container">
+    <div class="stats">
+      <div class="stats-grid">
+        <div class="stat-item"><h3>99.9%</h3><p>Uptime SLA</p></div>
+        <div class="stat-item"><h3>2.5k+</h3><p>Active teams</p></div>
+        <div class="stat-item"><h3>140+</h3><p>Countries served</p></div>
+        <div class="stat-item"><h3>$2.1B+</h3><p>Processed volume</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="container" id="features">
+    <h2 class="section-title">Powerful capabilities, effortless workflow</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>AI analytics hub</h3>
+        <p>Predictive models and natural language queries to turn raw data into actionable strategy.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Lightning edge</h3>
+        <p>Global CDN + instant sync — your users experience sub-100ms responses anywhere.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3>Enterprise security</h3>
+        <p>SOC2 Type II, end-to-end encryption, SSO, and granular access control.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>Native integrations</h3>
+        <p>Connect with Slack, GitHub, Salesforce, and 200+ tools in a few clicks.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials Section -->
+  <div class="container" id="testimonials">
+    <div class="testimonials">
+      <h2 class="section-title" style="margin-top: 0;">Trusted by product leaders</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p>“We cut our deployment time by 60% after moving to NovaCore. The AI-driven monitoring alone saved us countless hours.”</p>
+          <div class="testimonial-author">
+            <span>— Sarah Chen</span>
+            <span>CTO, LatticeFlow</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p>“Incredible platform — from prototype to production in 2 weeks. The real-time collaboration features are a game changer.”</p>
+          <div class="testimonial-author">
+            <span>— Marcus Velez</span>
+            <span>Head of Product, Aether</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p>“Best decision for our data team. NovaCore’s dashboards and predictive insights give us an edge over competitors.”</p>
+          <div class="testimonial-author">
+            <span>— Priya Kapoor</span>
+            <span>Data Director, OmniRetail</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to Action Section -->
+  <div class="container" id="contact">
+    <div class="cta-section">
+      <h2>Ready to accelerate your vision?</h2>
+      <p>Join thousands of innovators who build, scale, and succeed with NovaCore.</p>
+      <a href="#" class="btn btn-primary cta-btn">Start free trial →</a>
+      <div style="margin-top: 28px; font-size: 0.8rem; opacity: 0.7;">No credit card required · Cancel anytime</div>
+    </div>
+  </div>
+
+  <!-- Footer (full content) -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="font-size: 1.7rem;">✨ NovaCore</div>
+          <p>AI-powered platform for modern engineering teams. Ship fearlessly.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">API reference</a></li>
+            <li><a href="#">Changelog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a> <span style="background:#eef2ff; font-size:0.7rem; padding:2px 8px; border-radius:20px;">We're hiring!</span></li>
+            <li><a href="#">Press kit</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Status</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2025 NovaCore, Inc. All rights reserved. Built for the next generation of developers.
+      </div>
+    </div>
+  </footer>
+
+  <!-- simple back-to-top button (elegant) -->
+  <div style="position: fixed; bottom: 28px; right: 28px;">
+    <a href="#" aria-label="Back to top" style="background: #4f46e5; display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 60px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); transition: all 0.2s;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- tiny interaction: smooth scroll for demo & nav links -->
+  <script>
+    (function() {
+      // smooth anchor scroll for internal links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === "#" || href === "") return;
+          const targetElement = document.querySelector(href);
+          if (targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+      // add a subtle dynamic year for copyright (optional improvement)
+      const copyrightSpan = document.querySelector('.copyright');
+      if(copyrightSpan) {
+        const year = new Date().getFullYear();
+        copyrightSpan.innerHTML = `© ${year} NovaCore, Inc. All rights reserved. Built for the next generation of developers.`;
+      }
+    })();
+  </script>
+</body>
+</html>
